@@ -1,0 +1,442 @@
+.chess-board-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.board-border {
+  background: linear-gradient(135deg, #5d4037 0%, #8B4513 100%);
+  padding: 40px;
+  border-radius: 18px;
+  box-shadow: 
+    0 25px 70px rgba(0, 0, 0, 0.5), 
+    0 0 0 8px #3e2723,
+    0 0 0 14px rgba(139, 69, 19, 0.5);
+  position: relative;
+  animation: boardGlow 3s ease-in-out infinite;
+  border: 4px solid #2c1810;
+}
+
+@keyframes boardGlow {
+  0%, 100% {
+    box-shadow: 
+      0 25px 70px rgba(0, 0, 0, 0.5), 
+      0 0 0 8px #3e2723,
+      0 0 0 14px rgba(139, 69, 19, 0.5);
+  }
+  50% {
+    box-shadow: 
+      0 25px 70px rgba(0, 0, 0, 0.6), 
+      0 0 0 8px #3e2723,
+      0 0 0 14px rgba(139, 69, 19, 0.7),
+      0 0 50px rgba(255, 215, 0, 0.4);
+  }
+}
+
+.board-border::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border: 3px solid #8B4513;
+  border-radius: 10px;
+  pointer-events: none;
+  box-shadow: 
+    0 0 10px rgba(139, 69, 19, 0.3),
+    inset 0 0 10px rgba(139, 69, 19, 0.1);
+}
+
+.chess-board {
+  background: linear-gradient(135deg, #faf6ed 0%, #f0e8d8 100%);
+  width: 630px;  /* 9格 × 70px */
+  height: 700px; /* 10格 × 70px */
+  position: relative;
+  border-radius: 8px;
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 横线 */
+.line.horizontal {
+  position: absolute;
+  left: 35px;
+  right: 35px;
+  height: 3px;
+  background: #d32f2f;
+  box-shadow: 0 1px 2px rgba(211, 47, 47, 0.3);
+}
+
+.line.horizontal.h-0 { top: 35px; }
+.line.horizontal.h-1 { top: 105px; }
+.line.horizontal.h-2 { top: 175px; }
+.line.horizontal.h-3 { top: 245px; }
+.line.horizontal.h-4 { top: 315px; }
+.line.horizontal.h-5 { top: 385px; }
+.line.horizontal.h-6 { top: 455px; }
+.line.horizontal.h-7 { top: 525px; }
+.line.horizontal.h-8 { top: 595px; }
+.line.horizontal.h-9 { top: 665px; }
+
+/* 竖线 */
+.line.vertical {
+  position: absolute;
+  width: 3px;
+  background: #d32f2f;
+  box-shadow: 0 1px 2px rgba(211, 47, 47, 0.3);
+}
+
+/* 竖线 - 贯通（边线） */
+.line.vertical.full {
+  top: 35px;
+  height: 630px;
+}
+
+/* 竖线 - 上半部分 */
+.line.vertical.top {
+  top: 35px;
+  height: 280px;
+}
+
+/* 竖线 - 下半部分 */
+.line.vertical.bottom {
+  top: 385px;
+  height: 280px;
+}
+
+.line.vertical.v-0 { left: 35px; }
+.line.vertical.v-1 { left: 105px; }
+.line.vertical.v-2 { left: 175px; }
+.line.vertical.v-3 { left: 245px; }
+.line.vertical.v-4 { left: 315px; }
+.line.vertical.v-5 { left: 385px; }
+.line.vertical.v-6 { left: 455px; }
+.line.vertical.v-7 { left: 525px; }
+.line.vertical.v-8 { left: 595px; }
+
+/* 九宫格斜线（虚线） */
+.diagonal {
+  position: absolute;
+  width: 3px;
+  height: 140px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #d32f2f 0px,
+    #d32f2f 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  transform-origin: center;
+  box-shadow: 0 1px 2px rgba(211, 47, 47, 0.2);
+}
+
+/* 上方九宫格（黑方） - 修正位置 */
+.diagonal.palace-top-left {
+  left: 245px;
+  top: 35px;
+  transform: rotate(45deg);
+  transform-origin: 0 0;
+}
+
+.diagonal.palace-top-right {
+  left: 385px;
+  top: 35px;
+  transform: rotate(-45deg);
+  transform-origin: 0 0;
+}
+
+/* 下方九宫格（红方） - 修正位置 */
+.diagonal.palace-bottom-left {
+  left: 245px;
+  top: 525px;
+  transform: rotate(-45deg);
+  transform-origin: 0 0;
+}
+
+.diagonal.palace-bottom-right {
+  left: 385px;
+  top: 525px;
+  transform: rotate(45deg);
+  transform-origin: 0 0;
+}
+
+/* 楚河汉界 */
+.river {
+  position: absolute;
+  left: 35px;
+  right: 35px;
+  top: 315px;
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.river-text {
+  font-size: 42px;
+  font-weight: 900;
+  color: #d32f2f;
+  text-shadow: 
+    2px 2px 4px rgba(255, 255, 255, 0.8),
+    -1px -1px 2px rgba(211, 47, 47, 0.4),
+    0 0 15px rgba(211, 47, 47, 0.2);
+  font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+  opacity: 0.85;
+}
+
+.river-text.left {
+  margin-left: 80px;
+}
+
+.river-text.right {
+  margin-right: 80px;
+}
+
+/* 交叉点 */
+.intersection {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  margin-left: -35px;
+  margin-top: -35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.intersection.selected {
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.5) 0%, transparent 40%);
+  animation: selectPulse 1s infinite;
+}
+
+@keyframes selectPulse {
+  0%, 100% {
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.5) 0%, transparent 40%);
+  }
+  50% {
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.7) 0%, transparent 40%);
+  }
+}
+
+.intersection:hover {
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 40%);
+}
+
+.intersection.valid-move {
+  cursor: pointer;
+}
+
+/* 可走位置标记 */
+.move-indicator {
+  position: absolute;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* 空位标记 - 小圆点 */
+.move-indicator.empty {
+  width: 16px;
+  height: 16px;
+  background: rgba(34, 197, 94, 0.6);
+  border: 2px solid rgba(34, 197, 94, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+  animation: moveHint 1.5s ease-in-out infinite;
+}
+
+/* 吃子标记 - 圆环 */
+.move-indicator.capture {
+  width: 56px;
+  height: 56px;
+  border: 4px solid rgba(239, 68, 68, 0.8);
+  border-radius: 50%;
+  box-shadow: 
+    0 0 10px rgba(239, 68, 68, 0.6),
+    inset 0 0 10px rgba(239, 68, 68, 0.3);
+  animation: captureHint 1.5s ease-in-out infinite;
+}
+
+@keyframes moveHint {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+@keyframes captureHint {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* 角标记（四个L形） */
+.corner-markers {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.corner {
+  position: absolute;
+  pointer-events: none;
+}
+
+.corner::before,
+.corner::after {
+  content: '';
+  position: absolute;
+  background: #d32f2f;
+}
+
+/* 左上角 - 向外延伸 */
+.corner.top-left {
+  left: -12px;
+  top: -12px;
+}
+
+.corner.top-left::before {
+  left: 0;
+  top: 3px;
+  width: 6px;
+  height: 2px;
+}
+
+.corner.top-left::after {
+  left: 3px;
+  top: 0;
+  width: 2px;
+  height: 6px;
+}
+
+/* 右上角 - 向外延伸 */
+.corner.top-right {
+  right: -12px;
+  top: -12px;
+}
+
+.corner.top-right::before {
+  right: 0;
+  top: 3px;
+  width: 6px;
+  height: 2px;
+}
+
+.corner.top-right::after {
+  right: 3px;
+  top: 0;
+  width: 2px;
+  height: 6px;
+}
+
+/* 左下角 - 向外延伸 */
+.corner.bottom-left {
+  left: -12px;
+  bottom: -12px;
+}
+
+.corner.bottom-left::before {
+  left: 0;
+  bottom: 3px;
+  width: 6px;
+  height: 2px;
+}
+
+.corner.bottom-left::after {
+  left: 3px;
+  bottom: 0;
+  width: 2px;
+  height: 6px;
+}
+
+/* 右下角 - 向外延伸 */
+.corner.bottom-right {
+  right: -12px;
+  bottom: -12px;
+}
+
+.corner.bottom-right::before {
+  right: 0;
+  bottom: 3px;
+  width: 6px;
+  height: 2px;
+}
+
+.corner.bottom-right::after {
+  right: 3px;
+  bottom: 0;
+  width: 2px;
+  height: 6px;
+}
+
+/* 棋子 */
+.chess-piece {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  z-index: 100;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  border: 4px solid;
+  font-family: 'STKaiti', 'KaiTi', '楷体', serif;
+}
+
+.chess-piece.red {
+  background: radial-gradient(circle at 30% 30%, #ff4444, #cc0000);
+  color: #FFFACD;
+  border-color: #660000;
+  text-shadow: 
+    2px 2px 4px rgba(0, 0, 0, 0.8),
+    -1px -1px 2px rgba(0, 0, 0, 0.5),
+    0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.chess-piece.black {
+  background: radial-gradient(circle at 30% 30%, #1a1a1a, #000000);
+  color: #FFD700;
+  border-color: #FFD700;
+  text-shadow: 
+    2px 2px 4px rgba(0, 0, 0, 1),
+    -1px -1px 2px rgba(255, 215, 0, 0.5),
+    0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.chess-piece:hover:not(.disabled) {
+  transform: scale(1.15) translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.chess-piece.selected {
+  transform: scale(1.2);
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+  animation: pieceBounce 0.5s ease;
+}
+
+@keyframes pieceBounce {
+  0%, 100% { transform: scale(1.2); }
+  50% { transform: scale(1.25); }
+}
+
+.chess-piece.disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}

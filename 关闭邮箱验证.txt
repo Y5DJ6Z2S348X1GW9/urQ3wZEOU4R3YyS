@@ -1,0 +1,51 @@
+🔧 关闭 Supabase 邮箱验证
+
+════════════════════════════════════════
+
+步骤 1: 打开 Supabase 项目
+访问: https://lhhahlqxmywgykdxamra.supabase.co
+
+步骤 2: 进入 Authentication 设置
+点击左侧菜单的 "Authentication"
+
+步骤 3: 进入 Providers 设置
+点击顶部的 "Providers" 标签
+
+步骤 4: 找到 Email 提供商
+在列表中找到 "Email" 并点击
+
+步骤 5: 关闭邮箱确认
+找到 "Confirm email" 或 "Enable email confirmations"
+把开关关闭（设置为 OFF）
+
+步骤 6: 保存设置
+点击 "Save" 按钮
+
+步骤 7: 等待几秒
+等待配置生效（约 5-10 秒）
+
+步骤 8: 测试登录
+回到网站，使用刚才注册的邮箱登录
+
+✅ 完成！
+
+════════════════════════════════════════
+
+说明：
+关闭邮箱确认后，用户注册后可以直接登录
+不需要点击确认邮件
+
+这对于开发和测试非常方便！
+
+════════════════════════════════════════
+
+详细路径：
+Supabase Dashboard 
+  → Authentication (左侧菜单)
+  → Providers (顶部标签)
+  → Email (点击编辑)
+  → Confirm email (关闭)
+  → Save
+
+════════════════════════════════════════
+
